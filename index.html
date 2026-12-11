@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Flower Seekers</title>
+  <meta name="claude:search" content="Website toko bunga The Flower Seekers. Pengunjung memilih buket siap pesan, merancang buket custom, atau meminta rekomendasi berdasarkan acara, penerima, dan rentang harga, lalu memesan lewat WhatsApp. Tampilan lembut bernuansa krem dengan ilustrasi buket. Mirip katalog florist online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w">
+
+  <!-- HEADER: logo + menu (halaman berpindah lewat #hash, lihat app.js) -->
+  <header>
+    <a class="lg" href="#beranda" aria-label="The Flower Seekers"><img src="Logo_Header.svg" alt="The Flower Seekers"></a>
+    <nav>
+      <a href="#beranda" data-v="beranda">Beranda</a>
+      <a href="#rekomendasi" data-v="rekomendasi">Rekomendasi</a>
+      <a href="#custom" data-v="custom">Custom</a>
+      <a href="#pesan" data-v="pesan">Pesan</a>
+    </nav>
+  </header>
+
+  <!-- 1. BERANDA -->
+  <main class="view" id="v-beranda">
+    <div class="hero">
+      <div>
+        <h1>Bunga yang pas untuk setiap momen</h1>
+        <p>Bingung memilih? Kami rekomendasikan buket sesuai acara. Sudah punya bayangan? Rangkai sendiri. Semua pesanan dikonfirmasi langsung lewat WhatsApp.</p>
+        <div class="row">
+          <a class="btn" href="#rekomendasi">Cari rekomendasi</a>
+          <a class="btn alt" href="#custom">Rangkai sendiri</a>
+        </div>
+      </div>
+      <div class="blob" id="heroart"></div>
+    </div>
+    <div class="pick">
+      <a href="#rekomendasi"><span class="tag">Rekomendasi</span><h3>Bantu saya memilih</h3>
+        <p>Isi acara, penerima, dan harga. Kami carikan buket dengan warna sesuai makna acara.</p></a>
+      <a href="#custom"><span class="tag">Custom</span><h3>Saya sudah tahu maunya</h3>
+        <p>Pilih 1 sampai 4 jenis bunga, warna, jumlah tangkai, dan pembungkus.</p></a>
+    </div>
+    <ol class="steps">
+      <li><b>Pilih buket</b><br>Lewat rekomendasi atau custom.</li>
+      <li><b>Isi data pengiriman</b><br>Nama, alamat, dan tanggal kirim.</li>
+      <li><b>Kirim lewat WhatsApp</b><br>Pesan terisi otomatis, florist yang mengonfirmasi ketersediaan dan pembayaran.</li>
+    </ol>
+  </main>
+
+  <!-- 2. REKOMENDASI (dropdown diisi app.js, hasil tampil di #out) -->
+  <main class="view" id="v-rekomendasi" hidden>
+    <section>
+      <h2>Cari rekomendasi buket</h2>
+      <p class="sub">Warna dipilih otomatis mengikuti makna acara. Ingin mengubah warna atau jumlah? Lanjutkan ke halaman Custom setelah rekomendasi muncul.</p>
+      <div class="f">
+        <label>Acara<select id="ac"></select></label>
+        <label>Penerima<select id="pn"></select></label>
+        <label>Range harga<select id="bd"></select></label>
+        <button class="btn" id="go" type="button">Tampilkan rekomendasi</button>
+      </div>
+      <p class="er" id="er1" role="alert"></p>
+      <div id="out"></div>
+    </section>
+  </main>
+
+  <!-- 3. CUSTOM (baris bunga #rows dibuat app.js) -->
+  <main class="view" id="v-custom" hidden>
+    <section>
+      <h2>Rangkai buket sendiri</h2>
+      <p class="sub">Pilih 1 sampai 4 jenis bunga, termasuk Daisy sebagai pengisi. Warna berbeda dihitung sebagai jenis berbeda. Buket custom tidak punya foto preview, florist akan mengonfirmasi tampilannya lewat WhatsApp.</p>
+      <div class="box m0">
+        <div class="cg two">
+          <label>Acara<select id="ca"></select></label>
+          <label>Tujuan (untuk siapa)<select id="cn"></select></label>
+        </div>
+        <div id="rows"></div>
+        <div class="cg wrap">
+          <label>Pembungkus
+            <select id="wr">
+              <option value="10000">Kertas krem (Rp10.000)</option>
+              <option value="10000">Kertas pink (Rp10.000)</option>
+              <option value="25000">Box (Rp25.000)</option>
+            </select>
+          </label>
+        </div>
+        <p class="er" id="er2" role="alert"></p>
+        <div class="row mid">
+          <button class="btn" id="use" type="button">Pesan buket ini</button>
+          <span class="price" id="cp"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. PESAN (ringkasan di #sum, tombol kirim ke WhatsApp) -->
+  <main class="view" id="v-pesan" hidden>
+    <section>
+      <h2>Data pemesanan</h2>
+      <div class="box m0" id="sum"></div>
+      <div class="f mt">
+        <label>Nama pemesan<input id="n1"></label>
+        <label>Nomor HP<input id="hp" inputmode="tel"></label>
+        <label>Nama penerima<input id="n2"></label>
+        <label>Tanggal kirim<input id="tg" type="date"></label>
+        <label>Jam kirim (08.00 - 17.00)<select id="jm"></select></label>
+      </div>
+      <div class="f mt2">
+        <label class="full">Alamat pengiriman<textarea id="al" rows="2"></textarea></label>
+        <label class="full">Kartu ucapan (opsional)<textarea id="kt" rows="2"></textarea></label>
+      </div>
+      <p class="er" id="er3" role="alert"></p>
+      <button class="btn" id="wa" type="button">Pesan via WhatsApp</button>
+      <p class="hint" id="wl"></p>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer><img class="ft-logo" src="logo_flowerseekers_1.svg" alt="">The Flower Seekers. Ketersediaan dan pembayaran dikonfirmasi florist lewat WhatsApp.</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
